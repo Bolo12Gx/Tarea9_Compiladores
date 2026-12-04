@@ -1,0 +1,8 @@
+Kit · Tarea grupal Semana 9 · Analizador sintáctico de MiniLang
+Compiladores y Lenguajes (ICCD422) · EPN
+
+minilang_parser.py   el analizador. Completen las 12 funciones marcadas con COMPLETAR.
+probar.py            24 pruebas automáticas:  python3 probar.py
+ejemplos/            programas de ejemplo:    python3 minilang_parser.py ejemplos/p1.ml
+
+Requisitos: Python 3.8 o superior, sin bibliotecas externas (también funciona en Colab).
