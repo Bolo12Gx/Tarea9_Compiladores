@@ -130,7 +130,17 @@ class Parser:
 
     # ---------------------------------------------------- S → D | A | I | W | O
     def sentencia(self):
-        # COMPLETAR: sentencia
+        if self.ve(*TIPOS):
+            return self.declaracion()
+        if self.ve("id"):
+            return self.asignacion()
+        if self.ve("si"):
+            return self.condicional()
+        if self.ve("mientras"):
+            return self.repeticion()
+        if self.ve("imprimir"):
+            return self.salida()
+        self.error("una sentencia")
         raise NotImplementedError("falta programar sentencia")
 
     # ---------------------------------------------------- D → T id [ = E ] ;
@@ -147,7 +157,11 @@ class Parser:
 
     # ---------------------------------------------------- A → id = E ;
     def asignacion(self):
-        # COMPLETAR: asignacion
+        nombre = self.emparejar("id").lexema
+        self.emparejar("=")
+        valor = self.expresion()
+        self.emparejar(";")
+        return ("asig", nombre, valor)
         raise NotImplementedError("falta programar asignacion")
 
     # ---------------------------------------------------- I → si ( E ) B [ sino B ]
@@ -167,7 +181,12 @@ class Parser:
 
     # ---------------------------------------------------- B → { { S } }
     def bloque(self):
-        # COMPLETAR: bloque
+        self.emparejar("{")
+        sentencias = []
+        while self.ve(*PRIMEROS_S):
+            sentencias.append(self.sentencia())
+        self.emparejar("}")
+        return sentencias
         raise NotImplementedError("falta programar bloque")
 
     # ---------------------------------------------------- expresiones
