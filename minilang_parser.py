@@ -166,18 +166,39 @@ class Parser:
 
     # ---------------------------------------------------- I → si ( E ) B [ sino B ]
     def condicional(self):
-        # COMPLETAR: condicional
-        raise NotImplementedError("falta programar condicional")
+        self.emparejar("si")
+        self.emparejar("(")
+        condicion = self.expresion()
+        self.emparejar(")")
+        bloque_si = self.bloque()
+
+        bloque_sino = None
+        if self.ve("sino"):
+            self.emparejar("sino")
+            bloque_sino = self.bloque()
+
+        return ("si", condicion, bloque_si, bloque_sino)
 
     # ---------------------------------------------------- W → mientras ( E ) B
     def repeticion(self):
-        # COMPLETAR: repeticion
-        raise NotImplementedError("falta programar repeticion")
+        self.emparejar("mientras")
+        self.emparejar("(")
+        condicion = self.expresion()
+        self.emparejar(")")
+        cuerpo = self.bloque()
+        return ("mientras", condicion, cuerpo)
 
     # ---------------------------------------------------- O → imprimir ( E { , E } ) ;
     def salida(self):
-        # COMPLETAR: salida
-        raise NotImplementedError("falta programar salida")
+        self.emparejar("imprimir")
+        self.emparejar("(")
+        argumentos = [self.expresion()]
+        while self.ve(","):
+            self.emparejar(",")
+            argumentos.append(self.expresion())
+        self.emparejar(")")
+        self.emparejar(";")
+        return ("imprimir", argumentos)
 
     # ---------------------------------------------------- B → { { S } }
     def bloque(self):
