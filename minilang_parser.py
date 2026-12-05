@@ -227,9 +227,8 @@ class Parser:
     def conjuncion(self):  # C → R { && R }
         return self.binaria(self.relacional, ("&&",))
 
-    def relacional(self):                    # R → M { op_rel M }
-        # COMPLETAR: relacional
-        raise NotImplementedError("falta programar relacional")
+    def relacional(self):  # R → M { op_rel M }
+        return self.binaria(self.aditiva, ("==", "!=", "<", ">", "<=", ">="))
 
     def aditiva(self):                       # M → Q { ( + | - ) Q }
         # COMPLETAR: aditiva
