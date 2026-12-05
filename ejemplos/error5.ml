@@ -1,0 +1,3 @@
+si (verdadero &&) {
+    imprimir("Correcto");
+}
