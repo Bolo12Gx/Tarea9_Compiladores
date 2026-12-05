@@ -230,9 +230,8 @@ class Parser:
     def relacional(self):  # R → M { op_rel M }
         return self.binaria(self.aditiva, ("==", "!=", "<", ">", "<=", ">="))
 
-    def aditiva(self):                       # M → Q { ( + | - ) Q }
-        # COMPLETAR: aditiva
-        raise NotImplementedError("falta programar aditiva")
+    def aditiva(self):  # M → Q { ( + | - ) Q }
+        return self.binaria(self.multiplicativa, ("+", "-"))
 
     def multiplicativa(self):                # Q → U { ( * | / | % ) U }
         # COMPLETAR: multiplicativa
