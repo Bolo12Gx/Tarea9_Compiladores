@@ -1,0 +1,1 @@
+entero resultado = 5 3;
