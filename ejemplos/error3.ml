@@ -1,0 +1,3 @@
+si (x = 5) {
+    imprimir(x);
+}
