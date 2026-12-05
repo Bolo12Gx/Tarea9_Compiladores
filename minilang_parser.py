@@ -234,16 +234,30 @@ class Parser:
         return self.binaria(self.multiplicativa, ("+", "-"))
 
     def multiplicativa(self):                # Q → U { ( * | / | % ) U }
-        # COMPLETAR: multiplicativa
-        raise NotImplementedError("falta programar multiplicativa")
+        return self.binaria(self.unaria, ("*", "/", "%"))
 
     def unaria(self):                        # U → ! U | - U | F
-        # COMPLETAR: unaria
-        raise NotImplementedError("falta programar unaria")
+        if self.ve("!"):
+            self.emparejar("!")
+            return ("!", self.unaria())
+        if self.ve("-"):
+            self.emparejar("-")
+            return ("neg", self.unaria())
+        return self.factor()
 
     def factor(self):                        # F → ( E ) | id | num | cad | verdadero | falso
-        # COMPLETAR: factor
-        raise NotImplementedError("falta programar factor")
+        if self.ve("("):
+            self.emparejar("(")
+            expr = self.expresion()
+            self.emparejar(")")
+            return expr
+        if self.ve("id", "num", "cad"):
+            t = self.emparejar(self.actual().tipo)
+            return (t.tipo, t.lexema)
+        if self.ve("verdadero", "falso"):
+            t = self.emparejar(self.actual().tipo)
+            return ("bool", t.lexema)
+        self.error("una expresión")
 
 
 def analizar(texto):
